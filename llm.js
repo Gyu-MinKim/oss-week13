@@ -38,6 +38,7 @@ export async function ask(question) {
         { role: "system", content: SYSTEM },
         { role: "user", content: question },
       ],
+      reasoning_effort: "low",
     }),
   });
   if(!res.ok)
@@ -64,6 +65,7 @@ export async function chat(history) {
         { role: "system", content: SYSTEM },
         ...history,
       ],
+      reasoning_effort: "low",
     }),
   });
 
@@ -91,6 +93,7 @@ export async function analyze(text) {
         { role: "system", content: SYSTEM_JSON },
         { role: "user", content: text },
       ],
+      reasoning_effort: "low",
       response_format: { type: "json_object" }
     })
   });
